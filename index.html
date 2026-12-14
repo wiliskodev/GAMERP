@@ -15,9 +15,50 @@ button:focus-visible{outline:2px solid #74fbe9;outline-offset:3px}
 @media(max-width:680px) and (pointer:coarse){#touch{gap:6px;padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}#touch>div{gap:4px}#touch button{min-width:44px;padding:8px}#touch button[data-k=" "]{min-width:76px}}
 @media(max-width:360px) and (pointer:coarse){#touch{gap:5px;padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}#touch>div{gap:3px}#touch button{min-width:40px;padding:6px}#touch button[data-k=" "]{min-width:64px}}
 @media(max-height:500px) and (pointer:coarse){#touch{bottom:42px}#stat{top:64px;bottom:auto;font-size:18px}#hint{bottom:1%;padding:8px 12px}}
-</style><div id=bar></div>
-<div id=brand aria-label="Sillage, District 09">SILLAGE<small>DISTRICT 09</small></div><div id=tools><button id=tour type=button aria-label="Lancer ou arrêter la visite automatique">▷ &nbsp; Visite auto</button> <button id=save type=button aria-label="Exporter la visite en vidéo">↓ Vidéo</button> <a id=link hidden>Télécharger</a> <button id=info type=button aria-controls=help aria-expanded=false>Commandes</button></div>
-<div id=help role=region aria-label="Commandes du jeu" hidden><b>Z Q S D / ↑ ← ↓ →</b> &nbsp; Se déplacer<br><b>Maj</b> &nbsp; Courir ou accélérer<br><b>Glisser l'écran ou la souris</b> &nbsp; Regarder autour de soi<br><b>E</b> &nbsp; Monter ou descendre<br><b>Espace</b> &nbsp; Sauter ou freiner<br><b>C</b> &nbsp; Changer de caméra<br><b>V</b> &nbsp; Visite automatique<br><b>H</b> &nbsp; Masquer les indications<br><b>R</b> &nbsp; Recommencer<br><b>Échap</b> &nbsp; Fermer ce panneau</div>
+</style>
+<style>
+body{background:#0b131d}
+button{border:1px solid #bce7e72b;border-radius:12px;background:#0a1520d9;color:#edf8fb;box-shadow:0 10px 28px #02070c3d;transition:background .18s,border-color .18s,transform .18s}
+button:hover{background:#183142;border-color:#76f6df88;transform:translateY(-1px)}
+button:active{transform:translateY(0) scale(.98)}
+#brand,#tools,#hint,#stat,#help{z-index:3}
+#brand{display:flex;align-items:center;gap:12px;left:2.5%;top:3%;padding:12px 16px;border:1px solid #d5faff1d;border-radius:16px;background:linear-gradient(135deg,#10212edb,#09131bd9);box-shadow:0 14px 36px #02070c45;backdrop-filter:blur(16px);letter-spacing:0}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid #6fffe466;border-radius:12px;background:linear-gradient(145deg,#66f4df2e,#20a8c21c);color:#85ffe8;font-size:20px;font-style:normal;letter-spacing:-2px;text-shadow:0 0 16px #47e5d6a1}
+.brand-copy{display:grid;gap:4px}
+.brand-copy strong{font-size:14px;font-style:italic;letter-spacing:3.4px}
+.brand-copy small{margin:0;color:#9eb8c2;font-size:9px;letter-spacing:2.7px}
+#tools{display:flex;align-items:center;gap:7px;right:2.5%;top:3%;padding:7px;border:1px solid #d5faff1d;border-radius:16px;background:#09141dd9;box-shadow:0 14px 36px #02070c45;backdrop-filter:blur(16px)}
+#tools>button,#music-controls>button{min-height:42px;padding:9px 13px;font-size:12px;font-weight:600;letter-spacing:.15px}
+#tour{background:#103329d9;border-color:#55edc642}
+#tour:hover{background:#165345}
+#music-controls{display:flex;align-items:center;gap:9px;padding:0 9px;border:1px solid #d5faff15;border-radius:12px;background:#ffffff08}
+#music-button{display:flex;align-items:center;gap:7px;border:0;background:transparent;box-shadow:none;padding:9px 4px!important}
+#music-button:hover{background:#ffffff0b}
+#music-button[aria-pressed=true]{color:#8effdf}
+#music-icon{font-size:17px}
+#volume-wrap{display:flex;align-items:center;gap:6px;color:#91aeb8;font-size:9px;font-weight:700;letter-spacing:1px}
+#music-volume{width:72px;height:4px;accent-color:#79f4db;cursor:pointer}
+#music-volume:focus-visible{outline:2px solid #79f4db;outline-offset:5px}
+#link{color:#cafff3;background:#0d493f;border:1px solid #53e3c455;border-radius:12px;padding:10px 12px;text-decoration:none}
+#hint{bottom:4%;left:50%;max-width:min(94vw,740px);padding:11px 18px;border:1px solid #e6ffff22;border-radius:14px;background:linear-gradient(120deg,#07141ee8,#132733e5);box-shadow:0 12px 34px #02070c5c;backdrop-filter:blur(14px);color:#d8eaf0;font-size:12px;line-height:1.55;white-space:normal;text-shadow:0 1px 5px #0008}
+#hint b{color:#82ffe2}
+#stat{right:2.5%;bottom:4%;min-width:100px;padding:9px 14px;border:1px solid #d9fbff20;border-radius:14px;background:#09151edb;box-shadow:0 12px 34px #02070c4a;backdrop-filter:blur(14px);font-size:26px}
+#stat:empty{display:none}
+#stat small{color:#8daeb9;font-size:9px;letter-spacing:1.8px}
+#bar{height:3px;background:linear-gradient(90deg,#49e1d1,#c8ffb7,#ffb26b);box-shadow:0 0 15px #6fffe0a8;transition:width .18s linear}
+#help{top:calc(3% + 66px);right:2.5%;width:min(380px,94vw);padding:18px 20px;border:1px solid #d5faff27;border-radius:16px;background:linear-gradient(145deg,#0b1924f2,#09131bf2);box-shadow:0 18px 52px #02070c80;backdrop-filter:blur(18px);font-size:13px;line-height:2;color:#d4e5e9}
+#help b{color:#79f4db}
+body.clean #brand,body.clean #hint,body.clean #stat,body.clean #tools,body.clean #touch{display:none}
+@media(max-width:900px){#brand{left:2%;top:2%;padding:9px 12px}.brand-mark{width:34px;height:34px}#tools{right:2%;top:2%;gap:5px;padding:5px}#tools>button,#music-controls>button{min-height:40px;padding:8px 10px;font-size:11px}#music-controls{gap:6px;padding:0 7px}#music-volume{width:58px}#hint{bottom:3%;max-width:70vw;padding:9px 13px;font-size:11px}#stat{right:2%;bottom:3%;font-size:22px}}
+@media(max-width:680px){#brand{left:2%;top:2%;gap:8px;padding:7px 10px;border-radius:12px}.brand-mark{width:30px;height:30px;border-radius:9px;font-size:16px}.brand-copy strong{font-size:11px;letter-spacing:2.5px}.brand-copy small{font-size:8px;letter-spacing:1.8px}#tools{top:58px;left:2%;right:2%;justify-content:center;flex-wrap:wrap;gap:5px;padding:5px 6px;border-radius:13px}#tools>button,#music-controls>button{min-height:38px;padding:7px 9px;font-size:10px}#music-controls{gap:5px;padding:0 6px}#music-volume{width:48px}#hint{bottom:2%;width:94%;max-width:94vw;padding:8px 11px;font-size:10px}#stat{right:3%;bottom:calc(2% + 54px);min-width:76px;padding:7px 10px;font-size:18px}#help{top:104px;right:2%;max-height:62vh;padding:14px 16px;font-size:12px;line-height:1.85}}
+@media(max-width:380px){#tools{gap:3px}#tools>button,#music-controls>button{padding:7px 7px;font-size:9px}#music-controls{gap:3px;padding:0 4px}#music-volume{width:38px}#hint{bottom:1%;width:96%;max-width:96vw;padding:7px 9px;font-size:9px}#stat{bottom:calc(1% + 52px)}}
+@media(max-height:500px) and (pointer:coarse){#brand{top:8px}#tools{top:8px;left:auto;right:2%;max-width:70vw}#hint{bottom:1%;width:auto;max-width:52vw}#stat{top:62px;right:2%;bottom:auto}#help{top:62px;right:2%;max-height:65vh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<div id=bar></div>
+<div id=brand aria-label="Sillage, District 09"><span class=brand-mark aria-hidden=true>S<span>•</span></span><span class=brand-copy><strong>SILLAGE</strong><small>DISTRICT 09&nbsp; / &nbsp;LIBRE EXPLORATION</small></span></div>
+<div id=tools><button id=tour type=button aria-label="Lancer ou arrêter la visite automatique">▷ &nbsp; Visite auto</button><div id=music-controls role=group aria-label="Musique de fond"><button id=music-button type=button aria-pressed=false aria-label="Activer la musique de fond" title="Activer la musique"><span id=music-icon aria-hidden=true>♪</span><span id=music-label>Musique</span></button><label id=volume-wrap for=music-volume><span aria-hidden=true>VOL</span><input id=music-volume type=range min=0 max=1 step=0.01 value=0.24 aria-label="Volume de la musique"></label></div><button id=save type=button aria-label="Exporter la visite en vidéo">↓ Vidéo</button> <a id=link hidden>Télécharger</a> <button id=info type=button aria-controls=help aria-expanded=false>Commandes</button></div>
+<div id=help role=region aria-label="Commandes du jeu" hidden><b>Z Q S D / ↑ ← ↓ →</b> &nbsp; Se déplacer<br><b>Maj</b> &nbsp; Courir ou accélérer<br><b>Glisser l'écran ou la souris</b> &nbsp; Regarder autour de soi<br><b>E</b> &nbsp; Monter ou descendre<br><b>Espace</b> &nbsp; Sauter ou freiner<br><b>C</b> &nbsp; Changer de caméra<br><b>M</b> &nbsp; Musique<br><b>V</b> &nbsp; Visite automatique<br><b>H</b> &nbsp; Masquer les indications<br><b>R</b> &nbsp; Recommencer<br><b>Échap</b> &nbsp; Fermer ce panneau</div>
 <div id=hint></div><div id=stat></div><div id=touch role=group aria-label="Commandes tactiles"><div role=group aria-label="Direction"><button type=button data-k=arrowleft aria-label="Tourner à gauche">◀</button><button type=button data-k=arrowright aria-label="Tourner à droite">▶</button></div><button type=button data-k=e aria-label="Entrer ou sortir du véhicule">E</button><button type=button data-k=" " aria-label="Sauter ou freiner">Saut / frein</button><button type=button data-k=c aria-label="Changer de caméra">Cam</button><div role=group aria-label="Déplacement"><button type=button data-k=arrowup aria-label="Avancer">▲</button><button type=button data-k=arrowdown aria-label="Reculer">▼</button></div></div>
 <script>/*The MIT License
 
@@ -1829,13 +1870,51 @@ let dist=aim.distanceTo(aCam)
 for(let d=.42;d<dist;d+=.22){let q=aim.clone().lerp(aCam,d/dist);if(!clear(q)&&clear(aim)){cam.position.lerpVectors(aim,aCam,(d-.18)/dist);break}}}
 cam.lookAt(aim)
 r.shadowMap.autoUpdate=false;if(!sun.shadow.map||sun.target.position.distanceTo(drive?B:P)>7){let q=drive?B:P;r.shadowMap.needsUpdate=true;sun.position.set(q.x-49,85,q.z-32);sun.target.position.set(q.x,0,q.z)}
-hint.innerHTML=recording?'Création de la vidéo · '+Math.floor(100*time/D)+' % · Laisse cet onglet ouvert':auto?chapter+' &nbsp; · &nbsp; '+Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')+' / 1:30':time<until?msg:trans?'Portière côté conducteur':drive?'<b>E</b> Descendre · <b>Espace</b> Freiner':P.distanceTo(B)<5.5?'<b>E</b> Monter dans le coupé':'<b>Z Q S D</b> Marcher · <b>Maj</b> Courir · <b>Espace</b> Sauter · <b>C</b> Caméra · <b>V</b> Visite'
+hint.innerHTML=recording?'Création de la vidéo · '+Math.floor(100*time/D)+' % · Laisse cet onglet ouvert':auto?chapter+' &nbsp; · &nbsp; '+Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')+' / 1:30':time<until?msg:trans?'Portière côté conducteur':drive?'<b>E</b> Descendre · <b>Espace</b> Freiner':P.distanceTo(B)<5.5?'<b>E</b> Monter dans le coupé':'<b>Z Q S D</b> Marcher · <b>Maj</b> Courir · <b>Espace</b> Sauter · <b>C</b> Caméra · <b>M</b> Musique · <b>V</b> Visite'
 stat.innerHTML=drive?Math.round(abs(speed)*3.6)+'<small>KM/H</small>':''
 bar.style.width=auto?100*time/D+'%':'0'
 r.render(scene,cam)}
+const musicButton=document.getElementById('music-button'),musicIcon=document.getElementById('music-icon'),musicLabel=document.getElementById('music-label'),musicVolume=document.getElementById('music-volume'),MusicAudioContext=window.AudioContext||window.webkitAudioContext
+const musicChords=[[50,53,57,60,64],[46,53,57,62,65],[41,48,52,57,60],[48,55,60,62,64]],musicMelody=[74,77,81,79,76,72,74,69,72,76,79,77,74,69,72,76]
+let musicContext=null,musicMaster=null,musicTimer=0,musicSuspendTimer=0,musicActive=false,musicBeat=0,musicNextBeat=0
+function musicVoice(note,start,duration,type,level,attack,release){
+let oscillator=musicContext.createOscillator(),envelope=musicContext.createGain(),filter=musicContext.createBiquadFilter()
+oscillator.type=type;oscillator.frequency.setValueAtTime(440*2**((note-69)/12),start)
+filter.type='lowpass';filter.frequency.setValueAtTime(type==='triangle'?1500:950,start);filter.Q.value=.55
+envelope.gain.setValueAtTime(.0001,start);envelope.gain.exponentialRampToValueAtTime(level,start+attack);envelope.gain.setValueAtTime(level,start+duration);envelope.gain.exponentialRampToValueAtTime(.0001,start+duration+release)
+oscillator.connect(filter);filter.connect(envelope);envelope.connect(musicMaster);oscillator.start(start);oscillator.stop(start+duration+release+.04)
+}
+function scheduleMusic(){
+if(!musicActive||!musicContext||musicContext.state!=='running')return
+let beatLength=60/88,limit=musicContext.currentTime+.55
+while(musicNextBeat<limit){
+let beat=musicBeat,when=musicNextBeat,chord=musicChords[Math.floor(beat/4)%musicChords.length]
+if(beat%4===0)for(let [i,note] of chord.entries())musicVoice(note,when,beatLength*3.6,'sine',i===0?.033:.026,.8,.9)
+if(beat%2===0){musicVoice(musicMelody[Math.floor(beat/2)%musicMelody.length],when,beatLength*.72,'triangle',.038,.045,.36);musicVoice(chord[0]-12,when,beatLength*1.35,'sine',.035,.16,.55)}
+musicBeat++;musicNextBeat+=beatLength
+}}
+function updateMusicButton(){
+musicButton.setAttribute('aria-pressed',String(musicActive));musicButton.setAttribute('aria-label',musicActive?'Désactiver la musique de fond':'Activer la musique de fond');musicButton.title=musicActive?'Désactiver la musique':'Activer la musique';musicIcon.textContent=musicActive?'♫':'♪';musicLabel.textContent=musicActive?'En lecture':'Musique'
+}
+async function toggleMusic(){
+if(musicActive){musicActive=false;clearInterval(musicTimer);musicTimer=0;updateMusicButton();musicMaster.gain.setTargetAtTime(0,musicContext.currentTime,.18);clearTimeout(musicSuspendTimer);musicSuspendTimer=setTimeout(()=>{if(!musicActive&&musicContext.state==='running')musicContext.suspend().catch(error=>console.error('Pause audio impossible',error))},4200);return}
+if(!MusicAudioContext){tell('La musique nécessite un navigateur compatible Web Audio.');return}
+try{
+if(!musicContext){musicContext=new MusicAudioContext();musicMaster=musicContext.createGain();musicMaster.gain.value=0;musicMaster.connect(musicContext.destination)}
+clearTimeout(musicSuspendTimer);let resume=musicContext.resume();await resume
+musicActive=true;musicMaster.gain.setTargetAtTime(Number(musicVolume.value),musicContext.currentTime,.5);musicNextBeat=musicContext.currentTime+.12;musicBeat=0;musicTimer=setInterval(scheduleMusic,180);updateMusicButton()
+}catch(error){musicActive=false;updateMusicButton();console.error('La musique de fond n’a pas pu démarrer',error);tell('La musique n’a pas pu démarrer. Réessaie avec le bouton musique.')}
+}
+musicButton.addEventListener('click',toggleMusic)
+musicVolume.addEventListener('input',()=>{if(musicActive&&musicContext&&musicMaster)musicMaster.gain.setTargetAtTime(Number(musicVolume.value),musicContext.currentTime,.08)})
+document.addEventListener('visibilitychange',()=>{
+if(!musicContext||!musicActive)return
+if(document.hidden)musicContext.suspend().catch(error=>console.error('Pause audio impossible',error))
+else musicContext.resume().then(scheduleMusic).catch(error=>{musicActive=false;clearInterval(musicTimer);musicTimer=0;updateMusicButton();console.error('Reprise audio impossible',error)})
+})
 function action(k){if(recording)return
 if(k=='r')reset();if(k=='v'){if(auto)reset();else start()}
-if(k=='h')document.body.classList.toggle('clean');if(k=='c')mode=(mode+1)%3;if(auto||trans)return;if(k=='e')interact();if(k==' '&&!drive&&jump==0)vy=5.8}
+if(k=='h')document.body.classList.toggle('clean');if(k=='c')mode=(mode+1)%3;if(k=='m')toggleMusic();if(auto||trans)return;if(k=='e')interact();if(k==' '&&!drive&&jump==0)vy=5.8}
 tour.onclick=()=>action('v');info.onclick=()=>{help.hidden=!help.hidden;info.setAttribute('aria-expanded',String(!help.hidden))}
 onkeydown=e=>{let k=e.key.toLowerCase();if([' ','arrowup','arrowdown'].includes(k))e.preventDefault();if(k==='escape'&&!help.hidden){help.hidden=true;info.setAttribute('aria-expanded','false')}keys[k]=1;if(!e.repeat)action(k)}
 onkeyup=e=>keys[e.key.toLowerCase()]=0;onblur=()=>{keys={};drag=null}
