@@ -50,16 +50,53 @@ button:active{transform:translateY(0) scale(.98)}
 #help b{color:#79f4db}
 body.clean #brand,body.clean #hint,body.clean #stat,body.clean #tools,body.clean #touch{display:none}
 @media(max-width:900px){#brand{left:2%;top:2%;padding:9px 12px}.brand-mark{width:34px;height:34px}#tools{right:2%;top:2%;gap:5px;padding:5px}#tools>button,#music-controls>button{min-height:40px;padding:8px 10px;font-size:11px}#music-controls{gap:6px;padding:0 7px}#music-volume{width:58px}#hint{bottom:3%;max-width:70vw;padding:9px 13px;font-size:11px}#stat{right:2%;bottom:3%;font-size:22px}}
-@media(max-width:680px){#brand{left:2%;top:2%;gap:8px;padding:7px 10px;border-radius:12px}.brand-mark{width:30px;height:30px;border-radius:9px;font-size:16px}.brand-copy strong{font-size:11px;letter-spacing:2.5px}.brand-copy small{font-size:8px;letter-spacing:1.8px}#tools{top:58px;left:2%;right:2%;justify-content:center;flex-wrap:wrap;gap:5px;padding:5px 6px;border-radius:13px}#tools>button,#music-controls>button{min-height:38px;padding:7px 9px;font-size:10px}#music-controls{gap:5px;padding:0 6px}#music-volume{width:48px}#hint{bottom:2%;width:94%;max-width:94vw;padding:8px 11px;font-size:10px}#stat{right:3%;bottom:calc(2% + 54px);min-width:76px;padding:7px 10px;font-size:18px}#help{top:104px;right:2%;max-height:62vh;padding:14px 16px;font-size:12px;line-height:1.85}}
+@media(max-width:680px){#brand{left:2%;top:2%;gap:8px;padding:7px 10px;border-radius:12px}.brand-mark{width:30px;height:30px;border-radius:9px;font-size:16px}.brand-copy strong{font-size:11px;letter-spacing:2.5px}.brand-copy small{font-size:8px;letter-spacing:1.8px}#tools{top:58px;left:2%;right:2%;justify-content:center;flex-wrap:wrap;gap:5px;padding:5px 6px;border-radius:13px}#tools>button,#music-controls>button{min-height:38px;padding:7px 9px;font-size:10px}#music-controls{gap:5px;padding:0 6px}#music-label{display:none}#tools>#info{font-size:0;min-width:32px;width:32px;padding:7px}#tools>#info::after{content:'?';display:block;font-size:12px}#music-volume{width:48px}#hint{bottom:2%;width:94%;max-width:94vw;padding:8px 11px;font-size:10px}#stat{right:3%;bottom:calc(2% + 54px);min-width:76px;padding:7px 10px;font-size:18px}#help{top:104px;right:2%;max-height:62vh;padding:14px 16px;font-size:12px;line-height:1.85}}
 @media(max-width:380px){#tools{gap:3px}#tools>button,#music-controls>button{padding:7px 7px;font-size:9px}#music-controls{gap:3px;padding:0 4px}#music-volume{width:38px}#hint{bottom:1%;width:96%;max-width:96vw;padding:7px 9px;font-size:9px}#stat{bottom:calc(1% + 52px)}}
 @media(max-height:500px) and (pointer:coarse){#brand{top:8px}#tools{top:8px;left:auto;right:2%;max-width:70vw}#hint{bottom:1%;width:auto;max-width:52vw}#stat{top:62px;right:2%;bottom:auto}#help{top:62px;right:2%;max-height:65vh}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+.panel{position:fixed;z-index:4;border:1px solid #d5faff2b;border-radius:16px;background:linear-gradient(145deg,#0b1924f2,#09131bf2);box-shadow:0 18px 52px #02070c80;backdrop-filter:blur(18px);color:#e5f2f4}
+#quest{left:2.5%;top:112px;width:min(310px,calc(100vw - 24px));padding:14px 16px}
+#quest-head{display:flex;justify-content:space-between;align-items:center;color:#8daeb9;font-size:9px;font-weight:bold;letter-spacing:1.8px}
+#quest-level{color:#7ef4dc}
+#quest-title{margin:8px 0 4px;font-size:14px;font-weight:bold}
+#quest-copy{color:#a7bdc5;font-size:11px;line-height:1.5}
+#quest-progress{height:5px;margin-top:10px;overflow:hidden;border-radius:4px;background:#ffffff16}
+#quest-fill{width:0;height:100%;border-radius:4px;background:linear-gradient(90deg,#4bd7d1,#c8ffb7);transition:width .25s}
+#quest-progress-label{display:flex;justify-content:space-between;margin-top:6px;color:#91aeb8;font-size:9px}
+#score-chip{color:#ddf9ee;font-size:11px;font-weight:bold;letter-spacing:.6px}
+#options{top:calc(3% + 66px);right:2.5%;width:min(330px,94vw);padding:18px}
+#options[hidden],#intro[hidden]{display:none}
+#options h2,#intro h1{margin:0 0 7px;font-size:18px}
+#options p,#intro p{margin:0 0 14px;color:#a7bdc5;font-size:12px;line-height:1.6}
+.setting{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin:14px 0}
+.setting label{font-size:12px;font-weight:600}
+.setting output{color:#83f5df;font-size:11px}
+.setting input[type=range]{grid-column:1/3;width:100%;accent-color:#79f4db}
+.setting select{max-width:145px;padding:7px;border:1px solid #ffffff26;border-radius:8px;background:#0a1520;color:white}
+#intro{inset:0;display:grid;place-items:center;padding:20px;background:#030a10a8;backdrop-filter:blur(8px)}
+#intro-card{width:min(500px,94vw);padding:26px;border:1px solid #d5faff35;border-radius:20px;background:linear-gradient(145deg,#10222ff7,#09131bf7);box-shadow:0 24px 80px #0009}
+#intro-kicker{display:block;margin-bottom:10px;color:#7ef4dc;font-size:10px;font-weight:bold;letter-spacing:2px}
+#intro h1{font-size:24px;letter-spacing:1px}
+#intro strong{color:#87f5dd}
+#intro-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#intro-actions button:first-child{background:#0d493f;border-color:#53e3c455}
+#toast{position:fixed;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);padding:13px 18px;border:1px solid #9cffe77a;border-radius:12px;background:#07151feb;color:#eafffa;font-size:13px;font-weight:bold;box-shadow:0 8px 32px #0008;pointer-events:none;opacity:0;transition:opacity .2s}
+#toast.show{opacity:1}
+body.clean #quest,body.clean #options,body.clean #intro,body.clean #toast{display:none}
+@media(max-width:900px){#quest{left:2%;top:102px;width:min(280px,44vw);padding:11px 13px}#options{top:112px;right:2%}}
+@media(max-width:680px){#quest{top:112px;left:2%;width:min(260px,67vw);padding:9px 11px}#quest-title{font-size:12px}#quest-copy{font-size:10px}#quest-progress-label{font-size:8px}#options{top:110px;left:50%;right:auto;transform:translateX(-50%);max-height:62vh;overflow:auto}#intro-card{padding:21px}#intro h1{font-size:20px}}
+@media(max-height:500px) and (pointer:coarse){#quest{top:58px;left:2%;width:min(280px,40vw)}#options{top:58px;max-height:70vh}#intro-card{padding:15px}}
+@media(pointer:coarse){#touch-actions{display:grid;grid-template-columns:repeat(2,max-content);gap:6px;flex-direction:initial}}
+@media(max-width:380px) and (pointer:coarse){#touch-actions{gap:2px}}
 </style>
 <div id=bar></div>
 <div id=brand aria-label="Sillage, District 09"><span class=brand-mark aria-hidden=true>S<span>•</span></span><span class=brand-copy><strong>SILLAGE</strong><small>DISTRICT 09&nbsp; / &nbsp;LIBRE EXPLORATION</small></span></div>
-<div id=tools><button id=tour type=button aria-label="Lancer ou arrêter la visite automatique">▷ &nbsp; Visite auto</button><div id=music-controls role=group aria-label="Musique de fond"><button id=music-button type=button aria-pressed=false aria-label="Activer la musique de fond" title="Activer la musique"><span id=music-icon aria-hidden=true>♪</span><span id=music-label>Musique</span></button><label id=volume-wrap for=music-volume><span aria-hidden=true>VOL</span><input id=music-volume type=range min=0 max=1 step=0.01 value=0.24 aria-label="Volume de la musique"></label></div><button id=save type=button aria-label="Exporter la visite en vidéo">↓ Vidéo</button> <a id=link hidden>Télécharger</a> <button id=info type=button aria-controls=help aria-expanded=false>Commandes</button></div>
-<div id=help role=region aria-label="Commandes du jeu" hidden><b>Z Q S D / ↑ ← ↓ →</b> &nbsp; Se déplacer<br><b>Maj</b> &nbsp; Courir ou accélérer<br><b>Glisser l'écran ou la souris</b> &nbsp; Regarder autour de soi<br><b>E</b> &nbsp; Monter ou descendre<br><b>Espace</b> &nbsp; Sauter ou freiner<br><b>C</b> &nbsp; Changer de caméra<br><b>M</b> &nbsp; Musique<br><b>V</b> &nbsp; Visite automatique<br><b>H</b> &nbsp; Masquer les indications<br><b>R</b> &nbsp; Recommencer<br><b>Échap</b> &nbsp; Fermer ce panneau</div>
-<div id=hint></div><div id=stat></div><div id=touch role=group aria-label="Commandes tactiles"><div role=group aria-label="Direction"><button type=button data-k=arrowleft aria-label="Tourner à gauche">◀</button><button type=button data-k=arrowright aria-label="Tourner à droite">▶</button></div><button type=button data-k=e aria-label="Entrer ou sortir du véhicule">E</button><button type=button data-k=" " aria-label="Sauter ou freiner">Saut / frein</button><button type=button data-k=c aria-label="Changer de caméra">Cam</button><div role=group aria-label="Déplacement"><button type=button data-k=arrowup aria-label="Avancer">▲</button><button type=button data-k=arrowdown aria-label="Reculer">▼</button></div></div>
+<div id=tools><button id=tour type=button aria-label="Lancer ou arrêter la visite automatique">▷ &nbsp; Visite auto</button><div id=music-controls role=group aria-label="Musique de fond"><button id=music-button type=button aria-pressed=false aria-label="Activer la musique de fond" title="Activer la musique"><span id=music-icon aria-hidden=true>♪</span><span id=music-label>Musique</span></button><label id=volume-wrap for=music-volume><span aria-hidden=true>VOL</span><input id=music-volume type=range min=0 max=1 step=0.01 value=0.24 aria-label="Volume de la musique"></label></div><button id=save type=button aria-label="Exporter la visite en vidéo">↓ Vidéo</button> <a id=link hidden>Télécharger</a> <button id=options-button type=button aria-controls=options aria-expanded=false>Réglages</button><button id=info type=button aria-label="Afficher les commandes" aria-controls=help aria-expanded=false>Commandes</button></div>
+<section id=quest class=panel aria-label="Mission en cours"><div id=quest-head><span>CONTRAT URBAIN</span><span id=quest-level>NIVEAU 01</span></div><div id=quest-title></div><div id=quest-copy></div><div id=quest-progress role=progressbar aria-label="Progression du contrat" aria-valuemin=0 aria-valuemax=3 aria-valuenow=0><div id=quest-fill></div></div><div id=quest-progress-label><span id=quest-progress-text></span><span id=score-chip>0 XP</span></div></section>
+<section id=options class=panel aria-label="Réglages du jeu" hidden><h2>Réglages</h2><p>Adapte la fluidité et les commandes à ton appareil.</p><div class=setting><label for=quality>Qualité graphique</label><select id=quality><option value=high>Élevée</option><option value=balanced>Équilibrée</option><option value=low>Économie</option></select></div><div class=setting><label for=sensitivity>Sensibilité caméra</label><output id=sensitivity-value>100 %</output><input id=sensitivity type=range min=50 max=150 step=5 value=100></div><div class=setting><label for=touch-size>Taille des commandes tactiles</label><output id=touch-size-value>100 %</output><input id=touch-size type=range min=80 max=130 step=5 value=100></div><div class=setting><label for=tutorial-again>Guide de départ</label><button id=tutorial-again type=button>Revoir</button></div><button id=close-options type=button>Fermer</button></section>
+<div id=intro hidden><div id=intro-card><span id=intro-kicker>DISTRICT 09 · PREMIÈRE VISITE</span><h1>La ville est à toi.</h1><p>Explore les quartiers, découvre les <strong>balises cyan</strong> et enchaîne les contrats pour faire grimper ton score. Les passants vivent leur trajet et s’écartent si tu approches trop vite en voiture.</p><p><b>ZQSD / flèches</b> marcher · <b>Maj</b> courir · <b>E</b> entrer en voiture · <b>F</b> activer une balise · <b>glisser</b> pour regarder.</p><p>Sur mobile, utilise les boutons tactiles et fais glisser la scène pour orienter la caméra.</p><div id=intro-actions><button id=start-game type=button>Commencer à explorer</button><button id=skip-tutorial type=button>Passer le guide</button></div></div></div>
+<div id=help role=region aria-label="Commandes du jeu" hidden><b>Z Q S D / ↑ ← ↓ →</b> &nbsp; Se déplacer<br><b>Maj</b> &nbsp; Courir ou accélérer<br><b>Glisser l'écran ou la souris</b> &nbsp; Regarder autour de soi<br><b>E</b> &nbsp; Monter ou descendre<br><b>F</b> &nbsp; Activer une balise de quartier<br><b>Espace</b> &nbsp; Sauter ou freiner<br><b>C</b> &nbsp; Changer de caméra<br><b>M</b> &nbsp; Musique<br><b>V</b> &nbsp; Visite automatique<br><b>H</b> &nbsp; Masquer les indications<br><b>R</b> &nbsp; Recommencer<br><b>Échap</b> &nbsp; Fermer ce panneau</div>
+<div id=hint></div><div id=stat></div><div id=toast role=status aria-live=polite></div><div id=touch role=group aria-label="Commandes tactiles"><div role=group aria-label="Direction"><button type=button data-k=arrowleft aria-label="Tourner à gauche">◀</button><button type=button data-k=arrowright aria-label="Tourner à droite">▶</button></div><div id=touch-actions role=group aria-label="Actions"><button type=button data-k=e aria-label="Entrer ou sortir du véhicule">E</button><button type=button data-k=f aria-label="Activer la balise de quartier">F</button><button type=button data-k=" " aria-label="Sauter ou freiner">Saut / frein</button><button type=button data-k=c aria-label="Changer de caméra">Cam</button></div><div role=group aria-label="Déplacement"><button type=button data-k=arrowup aria-label="Avancer">▲</button><button type=button data-k=arrowdown aria-label="Reculer">▼</button></div></div>
 <script>/*The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -1588,12 +1625,13 @@ ${notes}`;
 })();
 if (typeof module === "object" && typeof module.exports === "object") Object.assign(module.exports, WebMMuxer)
 </script><script>
-const T=THREE,scene=new T.Scene(),cam=new T.PerspectiveCamera(63,1,.075,410),r=new T.WebGLRenderer({antialias:true}),V=T.Vector3,pi=Math.PI,{sin,cos,abs,min,max}=Math;
+const T=THREE,scene=new T.Scene(),cam=new T.PerspectiveCamera(63,1,.075,410),r=new T.WebGLRenderer({antialias:true}),V=T.Vector3,pi=Math.PI,{sin,cos,abs,min,max,exp}=Math;
+let graphicsMode='high';try{let storedQuality=localStorage.getItem('sillage-quality');if(['high','balanced','low'].includes(storedQuality))graphicsMode=storedQuality}catch(error){console.warn('Réglage graphique non mémorisé',error)}
 document.body.appendChild(r.domElement);r.domElement.style.touchAction='none';
-onresize=()=>{r.setPixelRatio(min(1.5,devicePixelRatio));r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};onresize()
+onresize=()=>{r.setPixelRatio(min(graphicsMode==='low'?.85:graphicsMode==='balanced'?1.1:1.5,devicePixelRatio));r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};onresize()
 scene.background=new T.Color(0xc3e6fa);scene.fog=new T.FogExp2(0xc9dbea,.0107);
 scene.add(new T.HemisphereLight(0xfffaff,0x8996b6,1.68))
-let sun=new T.DirectionalLight(0xffebce,2.14);sun.position.set(-49,85,-32);scene.add(sun);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-63,right:63,top:63,bottom:-63,near:1,far:240});sun.shadow.mapSize.set(1536,1536);sun.shadow.normalBias=.035;scene.add(sun.target)
+let sun=new T.DirectionalLight(0xffebce,2.14);sun.position.set(-49,85,-32);scene.add(sun);r.shadowMap.enabled=graphicsMode!=='low';r.shadowMap.type=T.PCFShadowMap;sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-63,right:63,top:63,bottom:-63,near:1,far:240});sun.shadow.mapSize.set(graphicsMode==='high'?1536:1024,graphicsMode==='high'?1536:1024);sun.shadow.normalBias=.035;scene.add(sun.target)
 let seed=1987;function rand(){return (seed=seed*16807%2147483647)/2147483647}
 function pick(a){return a[Math.floor(rand()*a.length)]}
 function tex(w,h,draw){let c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);let map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;return map}
@@ -1892,13 +1930,7 @@ else{chapter='08   /   Le monorail';feet(27,87.5,pi*step(t,78,81));let u=step(t,
 }
 function traffic(dt){
 let focus=drive?B:P
-for(let [i,h] of crowd.entries()){
-let x=[-11.86,-9.07,11.86,65.86,42.18,63.02][i%6],z=((Math.floor(i/6)*79+i*5+time*1.28+316)%316-158)*h.dir
-if(!auto&&h.position.x===x){z=h.position.z+dt*1.28*h.dir;if(abs(z)>158)z=-158*h.dir}
-if(auto||Math.hypot(P.x-x,P.z-z)>1.18&&Math.hypot(B.x-x,B.z-z)>3.6&&!crowd.some(c=>c!==h&&c.position.x===x&&abs(c.position.z-z)<.88)){h.position.set(x,ground(x,z),z);h.pose(time*4+i,.52)}
-let detailed=Math.hypot(focus.x-h.position.x,focus.z-h.position.z)<22
-if(detailed!==h.userData.detailed){for(let mesh of h.userData.detailMeshes)mesh.visible=detailed;h.userData.detailed=detailed}
-h.visible=abs(h.position.z-P.z)<66&&abs(h.position.x-P.x)<64}
+advanceCrowd(dt,focus)
 for(let [i,h] of cars.entries()){
 let x=(i<4?-54:i<8?108:0)-h.dir*1.78,z=((Math.floor(i/2)*164+time*8+i*12+656)%328-164)*h.dir
 if(auto){h.position.set(x,0,z)}
@@ -1915,11 +1947,14 @@ if(trans&&!trans.path.length)doorCam(trans.exit?5-trans.t:trans.t)
 else{let a=angle+orbit,d=(drive?[6.9,9,4.6]:[4.4,6.6,2.6])[mode],p=drive?B:P
 aim.copy(p);aim.y+=drive?1.12:1.43;aCam.copy(aim).add(new V(sin(a)*d,max(-.7,pitch*d)+(drive?1.16:.45),cos(a)*d))}}
 traffic(dt)
-cam.position.copy(aCam)
+if(!cameraReady){cam.position.copy(aCam);cameraAim.copy(aim);cameraReady=true}
+cam.position.lerp(aCam,recording?1:1-exp(-max(dt,.016)*7.2));cameraAim.lerp(aim,recording?1:1-exp(-max(dt,.016)*7.2))
 if(!auto&&!trans){
 let dist=aim.distanceTo(aCam)
 for(let d=.42;d<dist;d+=.22){let q=aim.clone().lerp(aCam,d/dist);if(!clear(q)&&clear(aim)){cam.position.lerpVectors(aim,aCam,(d-.18)/dist);break}}}
-cam.lookAt(aim)
+cam.lookAt(cameraAim)
+let wantedFov=63+(drive?min(5,abs(speed)*.12):0),fovBlend=recording?1:1-exp(-max(dt,.016)*3)
+if(abs(cam.fov-wantedFov)>.08){cam.fov=mix(cam.fov,wantedFov,fovBlend);cam.updateProjectionMatrix()}
 r.shadowMap.autoUpdate=false;if(!sun.shadow.map||sun.target.position.distanceTo(drive?B:P)>7){let q=drive?B:P;r.shadowMap.needsUpdate=true;sun.position.set(q.x-49,85,q.z-32);sun.target.position.set(q.x,0,q.z)}
 hint.innerHTML=recording?'Création de la vidéo · '+Math.floor(100*time/D)+' % · Laisse cet onglet ouvert':auto?chapter+' &nbsp; · &nbsp; '+Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')+' / 1:30':time<until?msg:trans?'Portière côté conducteur':drive?'<b>E</b> Descendre · <b>Espace</b> Freiner':P.distanceTo(B)<5.5?'<b>E</b> Monter dans le coupé':'<b>Z Q S D</b> Marcher · <b>Maj</b> Courir · <b>Espace</b> Sauter · <b>C</b> Caméra · <b>M</b> Musique · <b>V</b> Visite'
 stat.innerHTML=drive?Math.round(abs(speed)*3.6)+'<small>KM/H</small>':''
@@ -1974,7 +2009,6 @@ r.domElement.onpointerdown=e=>drag=[e.clientX,e.clientY];onpointerup=()=>drag=nu
 let prev=0
 function frame(now){requestAnimationFrame(frame);let dt=min(.08,(now-prev)/1000);prev=now;if(recording)return
 if(auto){time+=dt;if(time>=D)time=0;draw()}else{let n=Math.ceil(dt/.016);for(let i=1;i<n;i++){time+=dt/n;manual(dt/n);traffic(dt/n)}time+=dt/(n||1);draw(dt/(n||1))}}
-reset();auto=true;traffic(0);auto=false;draw();requestAnimationFrame(frame)
 
 const sizeWindow=onresize
 onresize=()=>{if(!recording)sizeWindow()}
@@ -2021,5 +2055,175 @@ try{r.setPixelRatio(1);r.setSize(w,h,false);Object.assign(r.domElement.style,{wi
 catch(e){console.error(e);note='Échec vidéo · Ouvre le fichier téléchargé dans Chrome et réessaie.'}
 finally{recording=false;save.textContent='↓ Vidéo';tour.disabled=info.disabled=false;sizeWindow();reset();tell(cancel?'Export annulé':note);until=8;draw()}}
 save.onclick=()=>movie()
+
+const questDefs=[
+{id:'beacons',title:'Réveiller les balises',description:'Retrouve les trois balises cyan et active-les avec F.',unit:'balises',goal:3},
+{id:'walk',title:'Le quartier à pied',description:'Parcours le district à pied; courir avec Maj compte aussi.',unit:'m',goal:120},
+{id:'drive',title:'La ville au volant',description:'Parcours les avenues en coupé sans heurter personne.',unit:'m',goal:320}
+]
+const questLanes=[-11.86,-9.07,11.86,65.86,42.18,63.02]
+let questLevel=1,questIndex=0,score=0,questValue=0,walkDistance=0,driveDistance=0,beaconSet=new Set(),beacons=[],questHudTime=0,toastTimer=0,cameraSensitivity=100,touchScale=100,cameraReady=false,cameraAim=new V()
+let bestScore=0;try{bestScore=Number(localStorage.getItem('sillage-best')||0)}catch(error){console.warn('Record non mémorisé',error)}
+const questTitle=document.getElementById('quest-title'),questCopy=document.getElementById('quest-copy'),questFill=document.getElementById('quest-fill'),questBar=document.getElementById('quest-progress'),questProgressText=document.getElementById('quest-progress-text'),questLevelLabel=document.getElementById('quest-level'),scoreChip=document.getElementById('score-chip'),toast=document.getElementById('toast'),optionsPanel=document.getElementById('options'),optionsButton=document.getElementById('options-button'),qualitySelect=document.getElementById('quality'),sensitivityInput=document.getElementById('sensitivity'),sensitivityValue=document.getElementById('sensitivity-value'),touchSizeInput=document.getElementById('touch-size'),touchSizeValue=document.getElementById('touch-size-value'),intro=document.getElementById('intro')
+function currentQuest(){return questDefs[questIndex]}
+function formatMeters(value){return Math.floor(value)+' m'}
+function refreshQuest(force=false){
+let now=performance.now()
+if(!force&&now-questHudTime<250)return
+questHudTime=now
+let quest=currentQuest(),goal=quest.id==='beacons'?beacons.length:quest.goal*(1+Math.floor((questLevel-1)/3)*.25),progress=quest.id==='beacons'?beaconSet.size:questValue,ratio=clamp(progress/goal),focus=drive?B:P
+questTitle.textContent=quest.title;questCopy.textContent=quest.description;questLevelLabel.textContent='NIVEAU '+String(questLevel).padStart(2,'0')
+questFill.style.width=(ratio*100)+'%';questBar.setAttribute('aria-valuemax',String(goal));questBar.setAttribute('aria-valuenow',String(min(progress,goal)));questProgressText.textContent=quest.id==='beacons'?`${beaconSet.size}/${goal} ${quest.unit}`:`${formatMeters(progress)} / ${formatMeters(goal)}`
+if(quest.id==='beacons'){
+let next=beacons.filter(b=>!beaconSet.has(b.id)).sort((a,b)=>Math.hypot(a.x-focus.x,a.z-focus.z)-Math.hypot(b.x-focus.x,b.z-focus.z))[0]
+if(next)questCopy.textContent=`${quest.description} · ${next.name} à ${formatMeters(Math.hypot(next.x-focus.x,next.z-focus.z))}`
+}
+scoreChip.textContent=score.toLocaleString('fr-FR')+' XP'+(bestScore?' · record '+bestScore.toLocaleString('fr-FR'):'')
+}
+function showToast(message,duration=2){
+toastMessage=message;toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer)
+toastTimer=setTimeout(()=>toast.classList.remove('show'),duration*1000)
+}
+function award(points,message){
+score+=points;if(score>bestScore){bestScore=score;try{localStorage.setItem('sillage-best',String(bestScore))}catch(error){console.warn('Record non mémorisé',error)}}
+if(message)showToast(message);refreshQuest(true)
+}
+function completeQuest(){
+let quest=currentQuest(),bonus=300+questLevel*50
+award(bonus,`Contrat accompli · +${bonus} XP`);questLevel++;questIndex=(questIndex+1)%questDefs.length;questValue=0;beaconSet=new Set();refreshQuest(true)
+}
+function makeBeacon(id,name,x,z){
+let root=group(scene,x,ground(x,z)+.025,z),glow=mat('!#65ffe8'),soft=mat('!#27cdb9'),base=rod(root,0x203a43,0,.12,0,.85,.24,.85),post=rod(root,glow,0,.86,0,.16,1.35,.16),core=orb(root,glow,0,1.68,0,.29,.29,.29),ring=shape(new T.TorusGeometry(.54,.045,8,24),root,glow,0,.2,0,1,1,1,-pi/2),ring2=shape(new T.TorusGeometry(.9,.024,6,24),root,soft,0,.28,0,1,1,1,-pi/2)
+root.userData.beacon={id,name,x,z,root,base,post,core,ring,ring2,glow,soft,rechargeAt:0,found:false};beacons.push(root.userData.beacon)
+}
+makeBeacon('arcades','Les Arcades',46,42)
+makeBeacon('fontaine','La Fontaine',35,72)
+makeBeacon('monorail','Le Monorail',27,87)
+function activateBeacon(){
+if(auto||recording||trans)return tell('Mets la visite en pause pour explorer.')
+if(drive)return tell('Descends du coupé pour activer une balise.')
+let beacon=beacons.map(b=>({beacon:b,d:Math.hypot(P.x-b.x,P.z-b.z)})).sort((a,b)=>a.d-b.d)[0]
+if(!beacon||beacon.d>4.2)return tell('Approche-toi d’une balise cyan.')
+beacon=beacon.beacon
+if(time<beacon.rechargeAt)return tell(`${beacon.name} se recharge.`)
+beacon.rechargeAt=time+9
+let first=!beacon.found;beacon.found=true
+if(first)award(100,`${beacon.name} découverte · +100 XP`)
+else award(20,`${beacon.name} réactivée · +20 XP`)
+if(currentQuest().id==='beacons'&&!beaconSet.has(beacon.id)){beaconSet.add(beacon.id);questValue=beaconSet.size;refreshQuest(true);if(beaconSet.size>=beacons.length)completeQuest()}
+}
+function advanceCrowd(dt,focus){
+for(let [i,h] of crowd.entries()){
+let ai=h.userData.walker
+if(!ai){
+let lane=questLanes[i%questLanes.length],initial=((Math.floor(i/6)*79+i*5+time*1.28+316)%316-158)*h.dir
+ai=h.userData.walker={lane,dir:h.dir,speed:.78+(i%7)*.105,phase:i*1.7,state:'walk',until:0,offset:0,nearMissAt:-100,rewardAt:-100,noticedAt:-100,detail:false}
+h.position.set(lane,ground(lane,initial),initial)
+}
+let playerDistance=Math.hypot(P.x-h.position.x,P.z-h.position.z),carDistance=Math.hypot(B.x-h.position.x,B.z-h.position.z)
+if(!auto&&drive&&abs(speed)>5&&carDistance<9&&time>ai.nearMissAt+10){ai.state='yield';ai.until=time+2.6;ai.offset=Math.sign(h.position.x-B.x||h.position.x||1)*2.1;ai.nearMissAt=time}
+else if(!auto&&!drive&&playerDistance<3.6&&time>ai.noticedAt+6){ai.state='greet';ai.until=time+1.6;ai.noticedAt=time}
+if(ai.state!=='walk'&&time>=ai.until){ai.state='walk';ai.offset=0}
+let targetX=ai.lane+ai.offset,deltaX=targetX-h.position.x;h.position.x+=Math.sign(deltaX)*min(abs(deltaX),dt*1.6)
+let walkSpeed=ai.speed*(ai.state==='yield'?1.65:1),nextZ=h.position.z+dt*walkSpeed*ai.dir
+if(abs(nextZ)>158){ai.dir*=-1;nextZ=clamp(nextZ,-158,158);ai.phase+=pi*.3}
+let blocked=crowd.some(c=>c!==h&&abs(c.position.x-h.position.x)<.8&&abs(c.position.z-nextZ)<1.15)
+if(!blocked||ai.state==='yield')h.position.z=nextZ
+h.position.y=ground(h.position.x,h.position.z)
+h.rotation.y=(ai.dir>0?0:pi)+Math.atan2(-ai.offset*.06,1)
+let gait=ai.state==='yield'?.9:ai.state==='greet'?.12:.35
+h.pose(ai.phase+time*(ai.state==='yield'?8:4.2),gait)
+if(ai.state==='greet'){h.limbs[1].arm.rotation.x=-1.45+.12*sin(time*10);h.limbs[1].elbow.rotation.x=-.8}
+else if(ai.state==='yield'){h.limbs[0].arm.rotation.z=-.42;h.limbs[1].arm.rotation.z=.42}
+if(!auto&&drive&&abs(speed)>5&&carDistance<3.6&&time>ai.rewardAt+10){ai.rewardAt=time;award(15,'Belle esquive · +15 XP')}
+let detailed=Math.hypot(focus.x-h.position.x,focus.z-h.position.z)<22
+if(detailed!==h.userData.detailed){for(let mesh of h.userData.detailMeshes)mesh.visible=detailed;h.userData.detailed=detailed}
+h.visible=abs(h.position.z-P.z)<66&&abs(h.position.x-P.x)<64
+}}
+const baseReset=reset
+reset=function(){
+baseReset();cameraReady=false
+for(let h of crowd){let ai=h.userData.walker;if(ai){ai.state='walk';ai.until=0;ai.offset=0;ai.nearMissAt=-100;ai.rewardAt=-100;ai.noticedAt=-100}}
+for(let beacon of beacons)beacon.rechargeAt=0
+}
+const baseManual=manual
+manual=function(dt){
+let oldPlayer=P.clone(),oldCar=B.clone(),wasDriving=drive
+baseManual(dt)
+if(!auto&&!recording&&!trans){
+if(wasDriving&&drive){let moved=B.distanceTo(oldCar);driveDistance+=moved;if(currentQuest().id==='drive')questValue+=moved}
+else if(!drive){let moved=P.distanceTo(oldPlayer);walkDistance+=moved;if(currentQuest().id==='walk')questValue+=moved}
+if(currentQuest().id==='walk'&&questValue>=currentQuest().goal*(1+Math.floor((questLevel-1)/3)*.25))completeQuest()
+if(currentQuest().id==='drive'&&questValue>=currentQuest().goal*(1+Math.floor((questLevel-1)/3)*.25))completeQuest()
+refreshQuest()
+}}
+const baseAction=action
+action=function(k){
+if(!intro.hidden||!optionsPanel.hidden)return
+if(k==='f'){activateBeacon();return}
+baseAction(k)
+}
+onpointermove=e=>{if(drag&&!auto){orbit-=(e.clientX-drag[0])*.006*(cameraSensitivity/100);pitch=max(-.22,min(.87,pitch+(e.clientY-drag[1])*.004*(cameraSensitivity/100)));drag=[e.clientX,e.clientY]}}
+function applyQuality(value){
+graphicsMode=value;qualitySelect.value=value
+if(recording)return
+r.setPixelRatio(min(value==='low'?.85:value==='balanced'?1.1:1.5,devicePixelRatio));r.shadowMap.enabled=value!=='low';sun.shadow.mapSize.set(value==='high'?1536:1024,value==='high'?1536:1024)
+if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
+if(typeof sizeWindow==='function')sizeWindow()
+try{localStorage.setItem('sillage-quality',value)}catch(error){console.warn('Réglage graphique non mémorisé',error)}
+}
+function applyTouchSize(value){
+touchScale=Number(value);touchSizeValue.textContent=touchScale+' %'
+document.querySelectorAll('#touch button').forEach(button=>{let compact=innerWidth<430?.76:innerWidth<680?.92:1,base=button.dataset.k===' '?76:button.dataset.k==='f'?44:48,minSize=button.dataset.k===' '?64:44;button.style.minWidth=Math.max(minSize,Math.round(base*touchScale/100*compact))+'px';button.style.minHeight=Math.max(44,Math.round(48*touchScale/100*compact))+'px'})
+try{localStorage.setItem('sillage-touch-size',String(touchScale))}catch(error){console.warn('Taille tactile non mémorisée',error)}
+}
+function applySensitivity(value){
+cameraSensitivity=Number(value);sensitivityValue.textContent=cameraSensitivity+' %'
+try{localStorage.setItem('sillage-camera-sensitivity',String(cameraSensitivity))}catch(error){console.warn('Sensibilité non mémorisée',error)}
+}
+function loadOptions(){
+try{
+qualitySelect.value=graphicsMode
+let sensitivity=Number(localStorage.getItem('sillage-camera-sensitivity')||100),size=Number(localStorage.getItem('sillage-touch-size')||100)
+if(sensitivity>=50&&sensitivity<=150){sensitivityInput.value=sensitivity;applySensitivity(sensitivity)}
+if(size>=80&&size<=130){touchSizeInput.value=size;applyTouchSize(size)}
+}catch(error){console.warn('Réglages enregistrés indisponibles',error)}
+}
+function toggleOptions(show=optionsPanel.hidden){
+optionsPanel.hidden=!show;optionsButton.setAttribute('aria-expanded',String(show))
+if(show){help.hidden=true;info.setAttribute('aria-expanded','false')}
+}
+function dismissIntro(){
+intro.hidden=true
+try{localStorage.setItem('sillage-intro-seen','1')}catch(error){console.warn('Guide de départ non mémorisé',error)}
+}
+optionsButton.onclick=()=>toggleOptions();document.getElementById('close-options').onclick=()=>toggleOptions(false)
+qualitySelect.onchange=()=>applyQuality(qualitySelect.value)
+sensitivityInput.oninput=()=>applySensitivity(sensitivityInput.value)
+touchSizeInput.oninput=()=>applyTouchSize(touchSizeInput.value)
+document.getElementById('tutorial-again').onclick=()=>{toggleOptions(false);intro.hidden=false}
+document.getElementById('start-game').onclick=dismissIntro
+document.getElementById('skip-tutorial').onclick=dismissIntro
+loadOptions();applyQuality(graphicsMode);refreshQuest(true)
+try{if(!localStorage.getItem('sillage-intro-seen'))intro.hidden=false}catch(error){intro.hidden=false}
+onkeydown=e=>{let k=e.key.toLowerCase();if([' ','arrowup','arrowdown'].includes(k))e.preventDefault()
+if(k==='escape'){if(!intro.hidden){dismissIntro();return}if(!optionsPanel.hidden){toggleOptions(false);return}if(!help.hidden){help.hidden=true;info.setAttribute('aria-expanded','false')}}
+if(!intro.hidden||!optionsPanel.hidden)return
+keys[k]=1;if(!e.repeat){if(k==='escape')return;action(k)}}
+info.onclick=()=>{help.hidden=!help.hidden;info.setAttribute('aria-expanded',String(!help.hidden));if(!help.hidden)toggleOptions(false)}
+function animateBeacons(dt){
+for(let b of beacons){
+let pulse=.92+.12*sin(time*3.1+b.x),active=time>=b.rechargeAt
+b.root.scale.setScalar(pulse);b.root.visible=active
+b.ring.rotation.z+=dt*.42;b.ring2.rotation.z-=dt*.27
+let color=b.found?0x63cbb5:0x65ffe8;b.glow.color.setHex(color);b.soft.color.setHex(b.found?0x378578:0x27cdb9)
+}}
+const baseDraw=draw
+draw=function(dt=0){
+baseDraw(dt);animateBeacons(dt);refreshQuest()
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!intro.hidden){dismissIntro();return}if(!optionsPanel.hidden)toggleOptions(false)}})
+document.getElementById('start-game').focus({preventScroll:true})
+reset();auto=true;traffic(0);auto=false;draw();requestAnimationFrame(frame)
 
 </script></html>
