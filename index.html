@@ -1841,7 +1841,7 @@ if(max(abs(u),abs(v))>194||min(abs(local(u)),abs(local(v)))>6.98)return false
 for(let c of cars)if(abs(c.position.x-u)<1.38&&abs(c.position.z-v)<2.57)return false
 for(let c of crowd)if(Math.hypot(c.position.x-u,c.position.z-v)<1)return false}
 return true}
-function feet(x,z,a,f=0,h=0){P.set(x,ground(x,z)+h,z);player.rotation.y=a;player.shade.visible=h<.04;player.pose(phase,f);player.body.rotation.z=0;player.body.scale.setScalar(1)}
+function feet(x,z,a,f=0,h=0){P.set(x,ground(x,z)+h,z);player.rotation.y=a+pi;player.shade.visible=h<.04;player.pose(phase,f);player.body.rotation.z=0;player.body.scale.setScalar(1)}
 function park(x=4.45,z=14,a=0){B.set(x,0,z);ride.rotation.y=a;ride.door.rotation.x=0}
 function reset(){keys={};park();feet(8.96,34,0);trans=null;drive=auto=false;speed=time=phase=angle=orbit=vy=jump=until=0;pitch=.12;mode=0;drag=null;tour.textContent='▷ Visite 1:30';help.hidden=true;info.setAttribute('aria-expanded','false')}
 function start(){reset();auto=true;tour.textContent='Quitter la visite'}
@@ -1887,7 +1887,7 @@ let x=P.x+dx*v/l,z=P.z+dz*v/l
 if(!valid(new V(x,0,z))){trans=null;tell('Accès bloqué.');return}
 phase+=v*3;angle=Math.atan2(-dx,-dz);feet(x,z,angle,.72);return}
 h.t=min(5,h.t+dt);seat(h.exit?5-h.t:h.t)
-if(h.t>=5){drive=!h.exit;angle=ride.rotation.y+(drive?0:pi/2);trans=null}return}
+if(h.t>=5){drive=!h.exit;angle=ride.rotation.y+(drive?0:-pi/2);trans=null}return}
 let f=+(keys.z||keys.w||keys.arrowup||0)-(keys.s||keys.arrowdown||0),turn=+(keys.q||keys.a||keys.arrowleft||0)-(keys.d||keys.arrowright||0)
 if(!drag&&f)orbit*=Math.exp(-dt*3)
 let goal=f*(drive?(f<0?6:keys.shift?31:15):keys.shift?6.7:2.48)
@@ -1896,7 +1896,7 @@ if(drive&&keys[' '])speed*=Math.exp(-dt*14)
 let a=angle+turn*dt*(drive?min(1.75,abs(speed)*.27)*Math.sign(speed):2.6),p=drive?B:P,x=p.x-sin(a)*dt*speed,z=p.z-cos(a)*dt*speed
 if(drive){if(canDrive(x,z,a)){park(x,z,a);angle=a}else speed=0;seat(5)}
 else{angle=a;if(!valid(new V(x,0,z))){x=P.x;z=P.z;speed=0}
-vy-=dt*15;jump=max(0,jump+dt*vy);if(!jump)vy=0;phase+=dt*abs(speed)*2.86;feet(x,z,a,min(1,abs(speed)*.32),jump)}}
+vy-=dt*15;jump=max(0,jump+dt*vy);if(!jump)vy=0;phase+=dt*abs(speed)*2.86;feet(x,z,a+(speed<0?-pi:0),min(1,abs(speed)*.32),jump)}}
 function doorCam(u){aCam.copy(point(5.48,.22+.3*cos(pi*u/5),1.61));aim.copy(point(.69,0,.91))}
 const route=new T.CurvePath()
 let loc=new V(4.45,0,14)
@@ -1944,7 +1944,9 @@ train.position.x=((time-80+108)%18)*5.5-18
 function draw(dt=0){
 if(auto)tourAt(time);else{manual(dt)
 if(trans&&!trans.path.length)doorCam(trans.exit?5-trans.t:trans.t)
-else{let a=angle+orbit,d=(drive?[6.9,9,4.6]:[4.4,6.6,2.6])[mode],p=drive?B:P
+else{
+// The human mesh faces local +Z; movement heading zero travels toward -Z.
+let a=angle+orbit+(!drive&&speed<0?pi:0),d=(drive?[6.9,9,4.6]:[4.4,6.6,2.6])[mode],p=drive?B:P
 aim.copy(p);aim.y+=drive?1.12:1.43;aCam.copy(aim).add(new V(sin(a)*d,max(-.7,pitch*d)+(drive?1.16:.45),cos(a)*d))}}
 traffic(dt)
 if(!cameraReady){cam.position.copy(aCam);cameraAim.copy(aim);cameraReady=true}
