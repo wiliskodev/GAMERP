@@ -1677,18 +1677,66 @@ for(let {g,m,a} of batches.values()){let o=new T.InstancedMesh(g,m,a.length);a.f
 let shade=new T.MeshBasicMaterial({transparent:true,depthWrite:false,map:tex(128,128,c=>{let g=c.createRadialGradient(64,64,5,64,64,64);g.addColorStop(0,'#000c');g.addColorStop(.58,'#0008');g.addColorStop(1,'#0000');c.fillStyle=g;c.fillRect(0,0,128,128)})})
 function shadow(p,w,d){let o=shape(plane,p,shade,0,.033,0,w,d,1,-pi/2);o.castShadow=false;return o}
 let black=0x101521,white=0xeaf0ff,blue=0x2454ee
-function human(hero=false){let p=group(scene),body=group(p,0,.92),shirt=hero?white:pick([0xcf8035,0x842241,0x274249,0xeee3d7,0x293449]),limbs=[]
-orb(body,black,0,.03,0,.37,.31,.27);orb(body,shirt,0,.32,0,.49,.63,.3)
-rod(body,black,0,.62,0,.16,.17,.16)
-orb(body,hero?black:0x9f684b,0,.8,0,.295,.355,.31)
-orb(body,black,0,.884,.016,.308,.224,.32)
-if(hero){orb(body,'!#44e3ff',0,.81,-.038,.311,.09,.312);box(body,black,0,.42,.148,.115,.26,.04);box(body,'!#50ffea',0,.44,.173,.04,.16,.01)}
-for(let s of [-1,1]){let hip=group(body,s*.112,0),knee=group(hip,0,-.43),arm=group(body,s*.262,.495),elbow=group(arm,0,-.32)
-orb(hip,black,0,-.21,0,.205,.57,.23);orb(knee,black,0,-.185,0,.158,.48,.175);box(knee,shirt,0,-.37,-.048,.17,.13,.293)
-orb(arm,shirt,0,-.124,0,.176,.43,.207);orb(elbow,black,0,-.145,0,.142,.41,.151);orb(elbow,black,0,-.325,0,.115,.158,.138)
-if(hero){box(body,blue,s*.123,.357,.134,.097,.326,.042,0,0,-s*.67);orb(arm,blue,0,-.03,0,.192,.199,.218);box(knee,blue,0,-.29,.073,.116,.044,.026)}
-limbs.push({hip,knee,arm,elbow,s})}
-p.body=body;p.limbs=limbs;p.shade=shadow(p,1.3,1);p.pose=(t,f)=>{body.position.y=.92+f*.068*abs(sin(t));body.rotation.x=-f*.17;body.rotation.y=.12*f*sin(t);for(let {hip,knee,arm,elbow,s} of limbs){hip.rotation.x=s*sin(t)*f*.84+.08;knee.rotation.x=-.14-f*max(0,s*cos(t))*.98;arm.rotation.x=-s*sin(t)*f*.8-.14;arm.rotation.z=s*.1;elbow.rotation.x=.29+f*.83}};return p}
+const humanSphere=new T.SphereGeometry(.5,16,12),humanDome=new T.SphereGeometry(.5,16,12,0,2*pi,0,pi/2),humanTorso=new T.CylinderGeometry(.32,.235,.7,14),humanTube=new T.CylinderGeometry(.5,.5,1,12)
+const pedestrianLooks=[
+{skin:0xb8765c,hair:0x271e24,coat:0xa94e49,under:0xe5d2b1,pants:0x263448,trim:0xe7b66c,shoes:0x181e2a,eyes:0x40525c,style:0,scale:.98,width:.96,height:.98,bag:true},
+{skin:0xdfaa82,hair:0x352c28,coat:0x3e7180,under:0xede1ca,pants:0x343238,trim:0xdfbd8b,shoes:0x332a26,eyes:0x526943,style:1,scale:1.04,width:.93,height:1.06,bag:false},
+{skin:0x985e49,hair:0x171b22,coat:0xc58a44,under:0x243b4a,pants:0x25363b,trim:0xe3cc9c,shoes:0x201c20,eyes:0x392c28,style:2,scale:1.02,width:1.04,height:1.03,bag:true},
+{skin:0xf0c7a2,hair:0x6a4432,coat:0x754e76,under:0xf4deca,pants:0x404257,trim:0xe5b7c8,shoes:0x332c38,eyes:0x42737c,style:3,scale:.95,width:.92,height:.95,bag:false},
+{skin:0xc78c69,hair:0x171a1d,coat:0x56805e,under:0xe4cfac,pants:0x343333,trim:0xc8d98a,shoes:0x202323,eyes:0x554331,style:4,scale:1.07,width:1.02,height:1.08,bag:true},
+{skin:0xe2b18c,hair:0x754732,coat:0x9f6339,under:0xf0dfc8,pants:0x304653,trim:0x9bd6ce,shoes:0x252326,eyes:0x4a6551,style:5,scale:.97,width:1.05,height:.97,bag:false}
+]
+function human(hero=false){
+let p=group(scene),body=group(p,0,.92),limbs=[],details=[],look=hero?{skin:0xc58d72,hair:0x182028,coat:white,under:0x173b4a,pants:0x17202b,trim:0x44e3cf,shoes:0x111823,eyes:0x287a83,style:1,scale:1,bag:false}:pick(pedestrianLooks),skin=look.skin,hair=look.hair
+const detail=mesh=>(details.push(mesh),mesh)
+p.scale.set(look.width||look.scale,look.height||look.scale,look.width||look.scale);p.userData.characterLook=look
+shape(humanTorso,body,look.coat,0,.29,0,1,.75,.76)
+orb(body,look.pants,0,-.035,0,.39,.25,.30)
+detail(box(body,0x202735,0,.075,.012,.39,.045,.30))
+detail(box(body,look.under,0,.30,.204,.155,.47,.045))
+detail(box(body,look.trim,0,.32,.232,.018,.35,.018))
+detail(box(body,look.trim,-.105,.48,.196,.12,.25,.035,0,0,-.38))
+detail(box(body,look.trim,.105,.48,.196,.12,.25,.035,0,0,.38))
+detail(shape(humanTube,body,look.trim,0,.63,0,.19,.09,.19))
+orb(body,skin,0,.685,0,.19,.18,.19)
+orb(body,skin,0,.84,.005,.30,.36,.29)
+shape(humanDome,body,hair,0,.855,.002,.315,.37,.30)
+for(let s of [-1,1]){
+detail(orb(body,skin,s*.146,.84,.005,.065,.09,.065))
+detail(orb(body,look.eyes,s*.069,.875,.137,.057,.044,.025))
+detail(orb(body,0xf4ead8,s*.069,.875,.153,.025,.03,.012))
+detail(box(body,hair,s*.07,.93,.133,.085,.018,.024,0,0,-s*.12))
+}
+detail(orb(body,skin,0,.827,.151,.044,.055,.042))
+detail(box(body,0x754e49,0,.778,.143,.062,.012,.012))
+if(look.style===0)orb(body,hair,-.045,.938,.102,.19,.085,.085)
+else if(look.style===1)orb(body,hair,.048,.932,.11,.16,.09,.078)
+else if(look.style===2){orb(body,hair,0,.772,-.15,.12,.16,.12);orb(body,hair,0,.938,.10,.18,.07,.07)}
+else if(look.style===3){orb(body,look.trim,0,1.018,0,.30,.11,.30);rod(body,hair,0,.965,0,.31,.045,.31)}
+else if(look.style===4){orb(body,hair,-.125,.832,-.005,.075,.18,.12);orb(body,hair,.125,.832,-.005,.075,.18,.12)}
+else orb(body,hair,-.035,.936,.105,.18,.075,.075)
+if(look.bag){box(body,0x292d3a,0,.22,-.20,.37,.39,.17);detail(box(body,look.trim,0,.22,-.291,.16,.15,.025))}
+for(let s of [-1,1]){
+let hip=group(body,s*.125,-.025),knee=group(hip,0,-.41),arm=group(body,s*.285,.49),elbow=group(arm,0,-.32)
+orb(hip,look.pants,0,-.19,0,.19,.53,.20)
+detail(box(hip,0x434655,s*.075,-.22,.095,.025,.30,.02))
+orb(knee,look.pants,0,-.17,0,.15,.41,.17)
+detail(shape(humanTube,knee,look.trim,0,-.30,0,.15,.035,.15))
+box(knee,look.shoes,0,-.355,.075,.21,.14,.33)
+detail(box(knee,0x10151c,0,-.418,.085,.22,.035,.34))
+orb(arm,look.coat,0,-.13,0,.19,.40,.20)
+orb(elbow,look.coat,0,-.14,0,.15,.33,.16)
+detail(shape(humanTube,elbow,look.trim,0,-.265,0,.15,.045,.15))
+orb(elbow,skin,0,-.34,.01,.13,.15,.13)
+if(hero){orb(body,blue,s*.245,.49,.015,.19,.20,.20);box(body,0x152635,s*.145,.29,.226,.06,.12,.027,0,0,-s*.35)}
+limbs.push({hip,knee,arm,elbow,s})
+}
+if(hero){shape(new T.CircleGeometry(.5,8),body,'!#42f4dc',-.17,.43,.235,.115,.115,.02);shape(new T.CircleGeometry(.5,8),body,'!#ffffff',-.17,.43,.251,.055,.055,.012)}
+details.forEach(mesh=>mesh.visible=hero)
+p.body=body;p.limbs=limbs;p.shade=shadow(p,1.3,1);p.userData.detailMeshes=details;p.userData.detailed=hero
+p.pose=(t,f)=>{body.position.y=.92+f*.068*abs(sin(t));body.rotation.x=-f*.17;body.rotation.y=.12*f*sin(t);for(let {hip,knee,arm,elbow,s} of limbs){hip.rotation.x=s*sin(t)*f*.84+.08;knee.rotation.x=-.14-f*max(0,s*cos(t))*.98;arm.rotation.x=-s*sin(t)*f*.8-.14;arm.rotation.z=s*.1;elbow.rotation.x=.29+f*.83}}
+return p
+}
 function car(color){let p=group(scene)
 shadow(p,3.8,6.6);function hull(rows,m){let v=[],idx=[];for(let [z,w,a,b] of rows){let n=v.length/3;for(let [x,y] of [[-w,a],[-w,b-.09],[-w*.83,b],[w*.83,b],[w,b-.09],[w,a]])v.push(x,y,z)
 if(n)for(let k=0;k<6;k++){let l=n+k,u=n+(k+1)%6;idx.push(l-6,l,u,u,u-6,l-6)}}
@@ -1728,7 +1776,7 @@ for(let s of [-1,1]){box(p,'!#ff273c',s*.706,.55,2.28,.512,.054,.03);box(p,'!#d7
 for(let z of [-1.52,1.48]){rod(p,0x101015,s*.948,.36,z,.74,.28,.74,0,0,pi/2);rod(p,0x596477,s*1.094,.36,z,.52,.021,.52,0,0,pi/2);rod(p,black,s*1.11,.36,z,.375,.026,.375,0,0,pi/2)}}
 return p}
 let player=human(true),ride=car(0x134bd0),crowd=[],cars=[]
-for(let i=0;i<24;i++){let p=human();p.position.set(pick([-1,1])*(9.6+rand()*2.9),.16,rand()*160-105);p.dir=pick([-1,1]);p.rotation.y=p.dir>0?pi:0;crowd.push(p)}
+for(let i=0;i<36;i++){let p=human();p.position.set(pick([-1,1])*(9.6+rand()*2.9),.16,rand()*160-105);p.dir=pick([-1,1]);p.rotation.y=p.dir>0?pi:0;crowd.push(p)}
 for(let i=0;i<12;i++){let p=car(pick([0x942038,0x414754,0xe9e9de,0x111823,0xdf8335]));p.dir=i%2?1:-1;p.position.set(-p.dir*2.15,0,i*27-160);p.rotation.y=p.dir>0?pi:0;cars.push(p)}
 for(let o of [player,ride,...crowd,...cars])o.traverse(m=>m.castShadow=false);const D=90,clamp=x=>max(0,min(1,x)),mix=(a,b,t)=>a+(b-a)*t,ease=x=>(x=clamp(x),x*x*(3-2*x)),step=(t,a,b)=>ease((t-a)/(b-a)),P=player.position,B=ride.position,up=new V(0,1,0)
 let auto=false,drive=false,time=0,speed=0,phase=0,angle=0,orbit=0,pitch=.12,vy=0,jump=0,mode=0,keys={},drag=null,trans=null,msg='',until=0,recording=false,chapter='',aCam=new V(),aim=new V()
@@ -1843,10 +1891,13 @@ else if(t<78){chapter='07   /   Fontaine cinétique';let u=(t-64)/14,a=-pi*1.5*e
 else{chapter='08   /   Le monorail';feet(27,87.5,pi*step(t,78,81));let u=step(t,81,90);aCam.set(31+11*u,2.15+16*u,83.5-16*u);aim.set(27,4.1,90-8*u)}}
 }
 function traffic(dt){
+let focus=drive?B:P
 for(let [i,h] of crowd.entries()){
 let x=[-11.86,-9.07,11.86,65.86,42.18,63.02][i%6],z=((Math.floor(i/6)*79+i*5+time*1.28+316)%316-158)*h.dir
 if(!auto&&h.position.x===x){z=h.position.z+dt*1.28*h.dir;if(abs(z)>158)z=-158*h.dir}
 if(auto||Math.hypot(P.x-x,P.z-z)>1.18&&Math.hypot(B.x-x,B.z-z)>3.6&&!crowd.some(c=>c!==h&&c.position.x===x&&abs(c.position.z-z)<.88)){h.position.set(x,ground(x,z),z);h.pose(time*4+i,.52)}
+let detailed=Math.hypot(focus.x-h.position.x,focus.z-h.position.z)<22
+if(detailed!==h.userData.detailed){for(let mesh of h.userData.detailMeshes)mesh.visible=detailed;h.userData.detailed=detailed}
 h.visible=abs(h.position.z-P.z)<66&&abs(h.position.x-P.x)<64}
 for(let [i,h] of cars.entries()){
 let x=(i<4?-54:i<8?108:0)-h.dir*1.78,z=((Math.floor(i/2)*164+time*8+i*12+656)%328-164)*h.dir

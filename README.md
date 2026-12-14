@@ -4,6 +4,8 @@ A self-contained 3D city exploration and driving game. Open `index.html` in a re
 
 The interface has been refreshed with a glass-style HUD, clearer in-game guidance, and compact responsive controls. An original ambient soundtrack is synthesized locally with the Web Audio API; it loads no audio files or external services and starts only when you activate the music button.
 
+The city is populated by a larger crowd of pedestrians with original procedural faces, hairstyles, outfits, and walk cycles.
+
 ## Controls
 
 - **ZQSD / WASD / arrow keys** — move and steer
