@@ -88,12 +88,36 @@ body.clean #quest,body.clean #options,body.clean #intro,body.clean #toast{displa
 @media(max-height:500px) and (pointer:coarse){#quest{top:58px;left:2%;width:min(280px,40vw)}#options{top:58px;max-height:70vh}#intro-card{padding:15px}}
 @media(pointer:coarse){#touch-actions{display:grid;grid-template-columns:repeat(2,max-content);gap:6px;flex-direction:initial}}
 @media(max-width:380px) and (pointer:coarse){#touch-actions{gap:2px}}
+html,body{width:100%;height:100%;overflow:hidden}
+canvas{position:fixed;inset:0;touch-action:none}
+button{touch-action:manipulation}
+#brand,#tools,#hint,#stat,#quest,#toast,#touch{touch-action:none}
+#touch{z-index:3}
+#options,#help,#intro{touch-action:pan-y;overscroll-behavior:contain}
+#intro{overflow:auto;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+@media(max-width:680px) and (pointer:coarse){
+#tools{left:max(8px,calc(2% + env(safe-area-inset-left)));right:max(8px,calc(2% + env(safe-area-inset-right)));top:calc(58px + env(safe-area-inset-top))}
+#quest{left:max(8px,calc(2% + env(safe-area-inset-left)));top:calc(112px + env(safe-area-inset-top))}
+#touch{bottom:calc(12% + env(safe-area-inset-bottom))}
+#hint{bottom:calc(2% + env(safe-area-inset-bottom))}
+#stat{bottom:calc(2% + 54px + env(safe-area-inset-bottom))}
+#options{top:calc(110px + env(safe-area-inset-top))}
+#help{top:calc(104px + env(safe-area-inset-top))}
+}
+@media(max-height:500px) and (pointer:coarse){
+#tools{left:auto;right:max(8px,calc(2% + env(safe-area-inset-right)));top:calc(8px + env(safe-area-inset-top))}
+#quest{left:max(8px,calc(2% + env(safe-area-inset-left)));top:calc(58px + env(safe-area-inset-top))}
+#touch{bottom:calc(42px + env(safe-area-inset-bottom))}
+#hint{bottom:calc(1% + env(safe-area-inset-bottom))}
+#stat{top:calc(62px + env(safe-area-inset-top))}
+#options,#help{top:calc(62px + env(safe-area-inset-top))}
+}
 </style>
 <div id=bar></div>
 <div id=brand aria-label="Sillage, District 09"><span class=brand-mark aria-hidden=true>S<span>•</span></span><span class=brand-copy><strong>SILLAGE</strong><small>DISTRICT 09&nbsp; / &nbsp;LIBRE EXPLORATION</small></span></div>
 <div id=tools><button id=tour type=button aria-label="Lancer ou arrêter la visite automatique">▷ &nbsp; Visite auto</button><div id=music-controls role=group aria-label="Musique de fond"><button id=music-button type=button aria-pressed=false aria-label="Activer la musique de fond" title="Activer la musique"><span id=music-icon aria-hidden=true>♪</span><span id=music-label>Musique</span></button><label id=volume-wrap for=music-volume><span aria-hidden=true>VOL</span><input id=music-volume type=range min=0 max=1 step=0.01 value=0.24 aria-label="Volume de la musique"></label></div><button id=save type=button aria-label="Exporter la visite en vidéo">↓ Vidéo</button> <a id=link hidden>Télécharger</a> <button id=options-button type=button aria-controls=options aria-expanded=false>Réglages</button><button id=info type=button aria-label="Afficher les commandes" aria-controls=help aria-expanded=false>Commandes</button></div>
 <section id=quest class=panel aria-label="Mission en cours"><div id=quest-head><span>CONTRAT URBAIN</span><span id=quest-level>NIVEAU 01</span></div><div id=quest-title></div><div id=quest-copy></div><div id=quest-progress role=progressbar aria-label="Progression du contrat" aria-valuemin=0 aria-valuemax=3 aria-valuenow=0><div id=quest-fill></div></div><div id=quest-progress-label><span id=quest-progress-text></span><span id=score-chip>0 XP</span></div></section>
-<section id=options class=panel aria-label="Réglages du jeu" hidden><h2>Réglages</h2><p>Adapte la fluidité et les commandes à ton appareil.</p><div class=setting><label for=quality>Qualité graphique</label><select id=quality><option value=high>Élevée</option><option value=balanced>Équilibrée</option><option value=low>Économie</option></select></div><div class=setting><label for=sensitivity>Sensibilité caméra</label><output id=sensitivity-value>100 %</output><input id=sensitivity type=range min=50 max=150 step=5 value=100></div><div class=setting><label for=touch-size>Taille des commandes tactiles</label><output id=touch-size-value>100 %</output><input id=touch-size type=range min=80 max=130 step=5 value=100></div><div class=setting><label for=tutorial-again>Guide de départ</label><button id=tutorial-again type=button>Revoir</button></div><button id=close-options type=button>Fermer</button></section>
+<section id=options class=panel aria-label="Réglages du jeu" hidden><h2>Réglages</h2><p>Adapte la fluidité et les commandes à ton appareil.</p><div class=setting><label for=quality>Qualité graphique</label><select id=quality><option value=auto>Auto mobile</option><option value=high>Élevée</option><option value=balanced>Équilibrée</option><option value=low>Économie</option></select></div><div class=setting><label for=sensitivity>Sensibilité caméra</label><output id=sensitivity-value>100 %</output><input id=sensitivity type=range min=50 max=150 step=5 value=100></div><div class=setting><label for=touch-size>Taille des commandes tactiles</label><output id=touch-size-value>100 %</output><input id=touch-size type=range min=80 max=130 step=5 value=100></div><div class=setting><label for=tutorial-again>Guide de départ</label><button id=tutorial-again type=button>Revoir</button></div><button id=close-options type=button>Fermer</button></section>
 <div id=intro hidden><div id=intro-card><span id=intro-kicker>DISTRICT 09 · PREMIÈRE VISITE</span><h1>La ville est à toi.</h1><p>Explore les quartiers, découvre les <strong>balises cyan</strong> et enchaîne les contrats pour faire grimper ton score. Les passants vivent leur trajet et s’écartent si tu approches trop vite en voiture.</p><p><b>ZQSD / flèches</b> marcher · <b>Maj</b> courir · <b>E</b> entrer en voiture · <b>F</b> activer une balise · <b>glisser</b> pour regarder.</p><p>Sur mobile, utilise les boutons tactiles et fais glisser la scène pour orienter la caméra.</p><div id=intro-actions><button id=start-game type=button>Commencer à explorer</button><button id=skip-tutorial type=button>Passer le guide</button></div></div></div>
 <div id=help role=region aria-label="Commandes du jeu" hidden><b>Z Q S D / ↑ ← ↓ →</b> &nbsp; Se déplacer<br><b>Maj</b> &nbsp; Courir ou accélérer<br><b>Glisser l'écran ou la souris</b> &nbsp; Regarder autour de soi<br><b>E</b> &nbsp; Monter ou descendre<br><b>F</b> &nbsp; Activer une balise de quartier<br><b>Espace</b> &nbsp; Sauter ou freiner<br><b>C</b> &nbsp; Changer de caméra<br><b>M</b> &nbsp; Musique<br><b>V</b> &nbsp; Visite automatique<br><b>H</b> &nbsp; Masquer les indications<br><b>R</b> &nbsp; Recommencer<br><b>Échap</b> &nbsp; Fermer ce panneau</div>
 <div id=hint></div><div id=stat></div><div id=toast role=status aria-live=polite></div><div id=touch role=group aria-label="Commandes tactiles"><div role=group aria-label="Direction"><button type=button data-k=arrowleft aria-label="Tourner à gauche">◀</button><button type=button data-k=arrowright aria-label="Tourner à droite">▶</button></div><div id=touch-actions role=group aria-label="Actions"><button type=button data-k=e aria-label="Entrer ou sortir du véhicule">E</button><button type=button data-k=f aria-label="Activer la balise de quartier">F</button><button type=button data-k=" " aria-label="Sauter ou freiner">Saut / frein</button><button type=button data-k=c aria-label="Changer de caméra">Cam</button></div><div role=group aria-label="Déplacement"><button type=button data-k=arrowup aria-label="Avancer">▲</button><button type=button data-k=arrowdown aria-label="Reculer">▼</button></div></div>
@@ -1626,12 +1650,16 @@ ${notes}`;
 if (typeof module === "object" && typeof module.exports === "object") Object.assign(module.exports, WebMMuxer)
 </script><script>
 const T=THREE,scene=new T.Scene(),cam=new T.PerspectiveCamera(63,1,.075,410),r=new T.WebGLRenderer({antialias:true}),V=T.Vector3,pi=Math.PI,{sin,cos,abs,min,max,exp}=Math;
-let graphicsMode='high';try{let storedQuality=localStorage.getItem('sillage-quality');if(['high','balanced','low'].includes(storedQuality))graphicsMode=storedQuality}catch(error){console.warn('Réglage graphique non mémorisé',error)}
+const mobileDevice=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0||innerWidth<=680,qualityStorageKey=mobileDevice?'sillage-quality-mobile':'sillage-quality-desktop';
+let graphicsMode=mobileDevice?'auto':'high',autoRenderScale=mobileDevice?.9:1,autoFrameTotal=0,autoFrameCount=0;
+try{let storedQuality=localStorage.getItem(qualityStorageKey);if(['auto','high','balanced','low'].includes(storedQuality))graphicsMode=storedQuality;else if(!mobileDevice){let legacyQuality=localStorage.getItem('sillage-quality');if(['high','balanced','low'].includes(legacyQuality))graphicsMode=legacyQuality}}catch(error){console.warn('Réglage graphique non mémorisé',error)}
+function renderPixelRatio(){let limit=graphicsMode==='low'?.85:graphicsMode==='balanced'?1.1:graphicsMode==='auto'?autoRenderScale:1.5;return min(limit,devicePixelRatio)}
 document.body.appendChild(r.domElement);r.domElement.style.touchAction='none';
-onresize=()=>{r.setPixelRatio(min(graphicsMode==='low'?.85:graphicsMode==='balanced'?1.1:1.5,devicePixelRatio));r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};onresize()
+function resizeRenderer(){let width=max(1,Math.round(visualViewport?.width||innerWidth)),height=max(1,Math.round(visualViewport?.height||innerHeight));r.setPixelRatio(renderPixelRatio());r.setSize(width,height);cam.aspect=width/height;cam.updateProjectionMatrix();let controls=document.getElementById('touch');if(controls)controls.style.width=width+'px'}
+onresize=resizeRenderer;onresize()
 scene.background=new T.Color(0xc3e6fa);scene.fog=new T.FogExp2(0xc9dbea,.0107);
 scene.add(new T.HemisphereLight(0xfffaff,0x8996b6,1.68))
-let sun=new T.DirectionalLight(0xffebce,2.14);sun.position.set(-49,85,-32);scene.add(sun);r.shadowMap.enabled=graphicsMode!=='low';r.shadowMap.type=T.PCFShadowMap;sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-63,right:63,top:63,bottom:-63,near:1,far:240});sun.shadow.mapSize.set(graphicsMode==='high'?1536:1024,graphicsMode==='high'?1536:1024);sun.shadow.normalBias=.035;scene.add(sun.target)
+let sun=new T.DirectionalLight(0xffebce,2.14);sun.position.set(-49,85,-32);scene.add(sun);r.shadowMap.enabled=graphicsMode!=='low'&&graphicsMode!=='auto';r.shadowMap.type=T.PCFShadowMap;sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-63,right:63,top:63,bottom:-63,near:1,far:240});sun.shadow.mapSize.set(graphicsMode==='high'?1536:graphicsMode==='auto'?768:1024,graphicsMode==='high'?1536:graphicsMode==='auto'?768:1024);sun.shadow.normalBias=.035;scene.add(sun.target)
 let seed=1987;function rand(){return (seed=seed*16807%2147483647)/2147483647}
 function pick(a){return a[Math.floor(rand()*a.length)]}
 function tex(w,h,draw){let c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);let map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;return map}
@@ -1941,6 +1969,7 @@ art.rotation.y=time*.88;art.rotation.z=.42*sin(time)
 jets.children.forEach((j,i)=>{j.scale.y=1.38+sin(i*.67+time*3)*.95;j.position.y=j.scale.y*.5})
 train.position.x=((time-80+108)%18)*5.5-18
 }
+let lastHintHtml=null,lastStatHtml=null,lastBarWidth=null
 function draw(dt=0){
 if(auto)tourAt(time);else{manual(dt)
 if(trans&&!trans.path.length)doorCam(trans.exit?5-trans.t:trans.t)
@@ -1958,9 +1987,12 @@ cam.lookAt(cameraAim)
 let wantedFov=63+(drive?min(5,abs(speed)*.12):0),fovBlend=recording?1:1-exp(-max(dt,.016)*3)
 if(abs(cam.fov-wantedFov)>.08){cam.fov=mix(cam.fov,wantedFov,fovBlend);cam.updateProjectionMatrix()}
 r.shadowMap.autoUpdate=false;if(!sun.shadow.map||sun.target.position.distanceTo(drive?B:P)>7){let q=drive?B:P;r.shadowMap.needsUpdate=true;sun.position.set(q.x-49,85,q.z-32);sun.target.position.set(q.x,0,q.z)}
-hint.innerHTML=recording?'Création de la vidéo · '+Math.floor(100*time/D)+' % · Laisse cet onglet ouvert':auto?chapter+' &nbsp; · &nbsp; '+Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')+' / 1:30':time<until?msg:trans?'Portière côté conducteur':drive?'<b>E</b> Descendre · <b>Espace</b> Freiner':P.distanceTo(B)<5.5?'<b>E</b> Monter dans le coupé':'<b>Z Q S D</b> Marcher · <b>Maj</b> Courir · <b>Espace</b> Sauter · <b>C</b> Caméra · <b>M</b> Musique · <b>V</b> Visite'
-stat.innerHTML=drive?Math.round(abs(speed)*3.6)+'<small>KM/H</small>':''
-bar.style.width=auto?100*time/D+'%':'0'
+let hintHtml=recording?'Création de la vidéo · '+Math.floor(100*time/D)+' % · Laisse cet onglet ouvert':auto?chapter+' &nbsp; · &nbsp; '+Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')+' / 1:30':time<until?msg:trans?'Portière côté conducteur':drive?'<b>E</b> Descendre · <b>Espace</b> Freiner':P.distanceTo(B)<5.5?'<b>E</b> Monter dans le coupé':'<b>Z Q S D</b> Marcher · <b>Maj</b> Courir · <b>Espace</b> Sauter · <b>C</b> Caméra · <b>M</b> Musique · <b>V</b> Visite'
+if(hintHtml!==lastHintHtml){hint.innerHTML=hintHtml;lastHintHtml=hintHtml}
+let statHtml=drive?Math.round(abs(speed)*3.6)+'<small>KM/H</small>':''
+if(statHtml!==lastStatHtml){stat.innerHTML=statHtml;lastStatHtml=statHtml}
+let barWidth=auto?100*time/D+'%':'0'
+if(barWidth!==lastBarWidth){bar.style.width=barWidth;lastBarWidth=barWidth}
 r.render(scene,cam)}
 const musicButton=document.getElementById('music-button'),musicIcon=document.getElementById('music-icon'),musicLabel=document.getElementById('music-label'),musicVolume=document.getElementById('music-volume'),MusicAudioContext=window.AudioContext||window.webkitAudioContext
 const musicChords=[[50,53,57,60,64],[46,53,57,62,65],[41,48,52,57,60],[48,55,60,62,64]],musicMelody=[74,77,81,79,76,72,74,69,72,76,79,77,74,69,72,76]
@@ -2009,11 +2041,26 @@ onkeyup=e=>keys[e.key.toLowerCase()]=0;onblur=()=>{keys={};drag=null}
 for(let b of document.querySelectorAll('[data-k]')){b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys[b.dataset.k]=1;action(b.dataset.k)};b.onlostpointercapture=()=>keys[b.dataset.k]=0}
 r.domElement.onpointerdown=e=>drag=[e.clientX,e.clientY];onpointerup=()=>drag=null;onpointermove=e=>{if(drag&&!auto){orbit-=(e.clientX-drag[0])*.006;pitch=max(-.22,min(.87,pitch+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY]}}
 let prev=0
-function frame(now){requestAnimationFrame(frame);let dt=min(.08,(now-prev)/1000);prev=now;if(recording)return
+function adaptAutoQuality(dt){
+if(graphicsMode!=='auto'){autoFrameTotal=0;autoFrameCount=0;return}
+autoFrameTotal+=dt;autoFrameCount++
+if(autoFrameCount<45)return
+let average=autoFrameTotal/autoFrameCount,next=autoRenderScale
+autoFrameTotal=0;autoFrameCount=0
+if(average>.021)next=max(.65,autoRenderScale-.08)
+else if(average<.0175)next=min(mobileDevice?1:1.25,autoRenderScale+.025)
+if(next!==autoRenderScale){autoRenderScale=Number(next.toFixed(2));r.setPixelRatio(renderPixelRatio())}
+}
+function frame(now){requestAnimationFrame(frame);let dt=prev?min(.08,(now-prev)/1000):0;prev=now;if(recording)return
+if(dt)adaptAutoQuality(dt)
 if(auto){time+=dt;if(time>=D)time=0;draw()}else{let n=Math.ceil(dt/.016);for(let i=1;i<n;i++){time+=dt/n;manual(dt/n);traffic(dt/n)}time+=dt/(n||1);draw(dt/(n||1))}}
 
 const sizeWindow=onresize
 onresize=()=>{if(!recording)sizeWindow()}
+function refreshMobileViewport(){if(recording)return;sizeWindow();applyTouchSize(touchScale,false)}
+window.addEventListener('resize',()=>{if(!recording)applyTouchSize(touchScale,false)})
+visualViewport?.addEventListener('resize',refreshMobileViewport)
+window.addEventListener('orientationchange',refreshMobileViewport)
 let cancel=false,url=null
 function provide(blob,ext){
 if(!blob.size)throw Error('Fichier vide')
@@ -2134,13 +2181,14 @@ if(!blocked||ai.state==='yield')h.position.z=nextZ
 h.position.y=ground(h.position.x,h.position.z)
 h.rotation.y=(ai.dir>0?0:pi)+Math.atan2(-ai.offset*.06,1)
 let gait=ai.state==='yield'?.9:ai.state==='greet'?.12:.35
-h.pose(ai.phase+time*(ai.state==='yield'?8:4.2),gait)
+let visible=abs(h.position.z-P.z)<(graphicsMode==='auto'?54:66)&&abs(h.position.x-P.x)<(graphicsMode==='auto'?54:64)
+h.visible=visible
+if(visible){h.pose(ai.phase+time*(ai.state==='yield'?8:4.2),gait)
 if(ai.state==='greet'){h.limbs[1].arm.rotation.x=-1.45+.12*sin(time*10);h.limbs[1].elbow.rotation.x=-.8}
-else if(ai.state==='yield'){h.limbs[0].arm.rotation.z=-.42;h.limbs[1].arm.rotation.z=.42}
+else if(ai.state==='yield'){h.limbs[0].arm.rotation.z=-.42;h.limbs[1].arm.rotation.z=.42}}
 if(!auto&&drive&&abs(speed)>5&&carDistance<3.6&&time>ai.rewardAt+10){ai.rewardAt=time;award(15,'Belle esquive · +15 XP')}
-let detailed=Math.hypot(focus.x-h.position.x,focus.z-h.position.z)<22
+let detailed=Math.hypot(focus.x-h.position.x,focus.z-h.position.z)<(graphicsMode==='auto'?14:22)
 if(detailed!==h.userData.detailed){for(let mesh of h.userData.detailMeshes)mesh.visible=detailed;h.userData.detailed=detailed}
-h.visible=abs(h.position.z-P.z)<66&&abs(h.position.x-P.x)<64
 }}
 const baseReset=reset
 reset=function(){
@@ -2169,15 +2217,18 @@ onpointermove=e=>{if(drag&&!auto){orbit-=(e.clientX-drag[0])*.006*(cameraSensiti
 function applyQuality(value){
 graphicsMode=value;qualitySelect.value=value
 if(recording)return
-r.setPixelRatio(min(value==='low'?.85:value==='balanced'?1.1:1.5,devicePixelRatio));r.shadowMap.enabled=value!=='low';sun.shadow.mapSize.set(value==='high'?1536:1024,value==='high'?1536:1024)
+autoRenderScale=mobileDevice?.9:1;autoFrameTotal=0;autoFrameCount=0
+r.setPixelRatio(renderPixelRatio());r.shadowMap.enabled=value!=='low'&&value!=='auto';let shadowSize=value==='high'?1536:value==='auto'?768:1024;sun.shadow.mapSize.set(shadowSize,shadowSize)
 if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
 if(typeof sizeWindow==='function')sizeWindow()
-try{localStorage.setItem('sillage-quality',value)}catch(error){console.warn('Réglage graphique non mémorisé',error)}
+try{localStorage.setItem(qualityStorageKey,value)}catch(error){console.warn('Réglage graphique non mémorisé',error)}
 }
-function applyTouchSize(value){
+function applyTouchSize(value,persist=true){
 touchScale=Number(value);touchSizeValue.textContent=touchScale+' %'
-document.querySelectorAll('#touch button').forEach(button=>{let compact=innerWidth<430?.76:innerWidth<680?.92:1,base=button.dataset.k===' '?76:button.dataset.k==='f'?44:48,minSize=button.dataset.k===' '?64:44;button.style.minWidth=Math.max(minSize,Math.round(base*touchScale/100*compact))+'px';button.style.minHeight=Math.max(44,Math.round(48*touchScale/100*compact))+'px'})
-try{localStorage.setItem('sillage-touch-size',String(touchScale))}catch(error){console.warn('Taille tactile non mémorisée',error)}
+let viewportWidth=Math.round(visualViewport?.width||innerWidth),touchControls=document.getElementById('touch'),compact=viewportWidth<430?.76:viewportWidth<680?.92:1
+touchControls.style.width=viewportWidth+'px'
+document.querySelectorAll('#touch button').forEach(button=>{let base=button.dataset.k===' '?76:button.dataset.k==='f'?44:48,minSize=button.dataset.k===' '?64:44;button.style.minWidth=Math.max(minSize,Math.round(base*touchScale/100*compact))+'px';button.style.minHeight=Math.max(44,Math.round(48*touchScale/100*compact))+'px'})
+if(persist)try{localStorage.setItem('sillage-touch-size',String(touchScale))}catch(error){console.warn('Taille tactile non mémorisée',error)}
 }
 function applySensitivity(value){
 cameraSensitivity=Number(value);sensitivityValue.textContent=cameraSensitivity+' %'

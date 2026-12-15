@@ -23,4 +23,4 @@ Pedestrians follow individual routes, vary their pace, wave when approached on f
 - **M / Musique** — start or mute the soundtrack; use the adjacent slider to change its volume
 - **Réglages** — adjust graphics quality, camera sensitivity, touch-control size, or replay the first-visit guide
 
-Touch devices have on-screen movement, steering, interaction, jump/brake, and camera controls; drag the scene to look around. Music pauses when the tab is hidden. Video export captures the scene without a music track and depends on the browser's recording and encoding support.
+Touch devices have on-screen movement, steering, interaction, jump/brake, and camera controls; drag the scene to look around. The **Auto mobile** graphics preset is selected by default on touch devices and narrow viewports, adapts render resolution to recent frame pacing, and reduces shadow and distant-crowd work; the High, Balanced, and Economy presets remain available. Quality preferences are stored separately for touch/small-screen and desktop use. Music pauses when the tab is hidden. Video export captures the scene without a music track and depends on the browser's recording and encoding support.
